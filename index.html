@@ -1,53 +1,576 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-  <title>Byeong Kil Lee | UCCS</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 20px;
-      line-height: 1.7;
-      color: #333;
-    }
-    h1 { color: #174a7e; }
-    nav a {
-      margin-right: 20px;
-      color: #174a7e;
-    }
-  </style>
-</head>
-<body>
-  <h1>Byeong Kil Lee, Ph.D.</h1>
-  <h3>Associate Professor</h3>
-  <p>
-    Department of Electrical and
-    Computer Engineering<br>
-    University of Colorado Colorado Springs
-  </p>
 
-  <nav>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Byeong Kil Lee — research, publications, teaching and the LiCA laboratory at UCCS." name="description"/><title>Byeong Kil Lee | UCCS</title><style>
+:root{--navy:#112b49;--blue:#2468ad;--ink:#243449;--muted:#607086;--line:#e3eaf1;--bg:#f6f8fb}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:16px/1.7 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff}a{color:var(--blue)}a:hover{color:#10467c}.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 3px 18px #102c4710}.top-inner{max-width:1160px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;color:var(--navy);text-decoration:none;font-size:19px;letter-spacing:-.5px;white-space:nowrap}.brand span{color:var(--blue)}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav a{text-decoration:none;color:#3b5068;font-weight:650;font-size:13px;padding:9px 11px;border-radius:8px}.nav a:hover,.nav a:focus-visible{background:#eaf2fa;color:var(--blue)}.hero{background:linear-gradient(120deg,#102a47,#1b4774);color:white}.wrap{max-width:1160px;margin:auto;padding:0 24px}.hero .wrap{padding-top:74px;padding-bottom:74px}.eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800;color:#8dc9ff}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.12;margin:14px 0}.hero p{max-width:790px;font-size:19px;color:#d7e5f3}.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill{border:1px solid #7294b6;border-radius:100px;padding:6px 13px;font-size:13px;color:#e5f2ff}.section{padding:65px 0;border-bottom:1px solid var(--line)}.section:nth-of-type(even){background:var(--bg)}h2{color:var(--navy);font-size:29px;margin:0 0 18px;letter-spacing:-.7px}.sub{color:var(--muted);max-width:850px;margin-top:-6px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:25px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 22px #102c4707}.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:35px}.list{padding-left:22px}.list li{margin-bottom:11px}.tag{display:inline-block;background:#eaf2fa;color:#245c93;border-radius:5px;padding:3px 9px;font-size:12px;font-weight:750;margin-bottom:13px}.note{border-left:4px solid var(--blue);padding:15px 20px;background:#eef5fb;border-radius:0 8px 8px 0}.footer{background:#102a47;color:#d7e5f3;padding:30px 0;font-size:14px}.footer a{color:#d7e5f3}.menu-toggle{display:none;border:1px solid var(--line);background:white;padding:7px 12px;border-radius:8px;font-weight:700}@media(max-width:850px){.top-inner{flex-wrap:wrap}.menu-toggle{display:block}.nav{display:none;width:100%;flex-direction:column}.nav.open{display:flex}.nav a{padding:11px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.hero .wrap{padding-top:48px;padding-bottom:50px}.section{padding:45px 0}}
+.hero-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:52px;align-items:center}.portrait-frame{width:245px;aspect-ratio:4/5;border:4px solid rgba(255,255,255,.8);border-radius:18px;overflow:hidden;background:#244c74;box-shadow:0 16px 38px #061c3680;position:relative}.portrait-frame img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}.portrait-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:#dcecff;font-size:14px;gap:8px}.portrait-placeholder strong{font-size:18px;color:white}.hero-copy{min-width:0}@media(max-width:700px){.hero-layout{grid-template-columns:1fr;gap:28px}.portrait-frame{width:190px}.hero .wrap{padding-top:42px;padding-bottom:48px}}
 
-  <h2 id="research">Research Interests</h2>
-  <p>
-    Computer Architecture, AI Computing,
-    Deep Learning Acceleration,
-    and Performance Modeling.
-  </p>
+/* Minimal white, single-column redesign */
+:root{--navy:#202a36;--blue:#175a96;--ink:#26313b;--muted:#53606d;--line:#e6e6e6;--bg:#fff}
+body,.hero,.section,.section:nth-of-type(even),.footer,.card,.note,.tag,.pill{background:#fff!important;color:var(--ink)}
+.top{background:#fff;box-shadow:none;border-bottom:1px solid #ddd}
+.top-inner,.wrap{max-width:940px}
+.top-inner{padding:12px 24px}
+.nav a{border-radius:0;padding:7px 8px;font-size:12px}
+.nav a:hover,.nav a:focus-visible{background:transparent;text-decoration:underline}
+.hero .wrap{padding-top:45px;padding-bottom:35px}
+.hero-layout,.two,.grid{display:block!important}
+.hero-copy{margin-top:22px}
+.eyebrow,.hero p,.hero h1,.pill,.portrait-placeholder,.portrait-placeholder strong{color:var(--ink)!important}
+.eyebrow{letter-spacing:.08em;color:var(--muted)!important}
+.hero h1{font-size:38px;margin:8px 0}
+.hero p{font-size:17px}
+.pills{gap:12px;margin-top:14px}
+.pill{padding:0;border:0;border-radius:0;font-size:13px;color:var(--muted)!important}
+.pill:not(:last-child)::after{content:' ·';margin-left:8px}
+.portrait-frame{width:190px;aspect-ratio:4/5;border:1px solid #ddd;border-radius:0;background:#f7f7f7;box-shadow:none}
+.portrait-placeholder{font-size:13px}
+.section{padding:32px 0;border-bottom:1px solid #eee}
+h2{font-size:25px;margin-bottom:12px}
+.tag{display:none}
+.card{padding:0;margin:18px 0;border:0;border-radius:0;box-shadow:none}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{font-size:15px;color:var(--ink)}
+.note{border:0;padding:0;border-radius:0}
+.footer{border-top:1px solid #eee;padding:22px 0;color:var(--muted)}
+.footer a{color:var(--blue)}
+@media(max-width:850px){.nav a{padding:9px}.grid{display:block!important}}
+@media(max-width:700px){.hero-layout{display:block!important}.hero .wrap{padding-top:28px;padding-bottom:28px}}
 
-  <h2 id="publications">Publications</h2>
-  <p>Publication list coming soon.</p>
+/* Only the About Me introduction uses two columns. */
+#about .about-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;align-items:center}
+#about .portrait-frame{width:190px;margin:0}
+#about .card{margin-top:24px}
+/* Compact profile details beside the photo. */
+#about .about-info{min-width:0;font-size:14px;line-height:1.35}
+#about .about-info h2{margin:0 0 5px;font-size:26px;line-height:1.15}
+#about .about-title{margin:0 0 24px}
+#about .about-contact{margin:0;padding-left:18px;overflow-wrap:anywhere}
+#about .about-contact li{margin:0 0 3px}
+#about .about-contact li:last-child{margin-bottom:0}
+#about,#research{border-bottom:0}
+#about{padding-bottom:4px}
+#research{padding-top:16px;padding-bottom:16px}
+#recent-news{padding-top:4px;padding-bottom:10px;border-bottom:0}
+#students,#classes{padding-top:10px;padding-bottom:10px;border-bottom:0}
+#opportunities{padding-top:10px}
+#opportunities h2{margin-bottom:0}
+#opportunities h2 + p{margin-top:0}
+#research p{margin:0;font-size:14px;line-height:1.4}
+/* Compact news, recruitment, classes, and research opportunities. */
+.compact-section{padding:16px 0;font-size:14px;line-height:1.4}
+.compact-section h2{font-size:20px;line-height:1.25;margin:0 0 8px;letter-spacing:0}
+.compact-section .list{margin:0;padding-left:20px}
+.compact-section .list li{margin:0 0 3px}
+.compact-section .list li:last-child{margin-bottom:0}
+.compact-section p{margin:0 0 8px}
+.compact-section p:last-child{margin-bottom:0}
 
-  <h2 id="contact">Contact</h2>
-  <p>Email: blee@uccs.edu</p>
-</body>
+
+.hero-copy{margin-top:0}
+@media(max-width:600px){#about .about-layout{grid-template-columns:1fr;gap:18px}#about .portrait-frame{width:180px}}
+/* Compact academic tabs and research lab roster. */
+.academic-tabs{padding-top:20px;padding-bottom:24px;font-size:14px;line-height:1.4}
+.tab-menu{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab-menu button{flex:none;padding:9px 13px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font:inherit;font-weight:650;cursor:pointer}
+.tab-menu button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-menu button:hover{background:#f3f6f9}
+.tab-menu button:focus-visible,.tab-panel:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.tab-panel[hidden]{display:none}
+.tab-panel{scroll-margin-top:100px;overflow-wrap:anywhere}
+.tab-panel h2{font-size:20px;line-height:1.25;margin:0 0 8px;letter-spacing:0}
+.tab-panel h3{font-size:15px;line-height:1.3;margin:14px 0 5px}
+.tab-panel p{margin:0 0 8px}
+.tab-panel .sub{margin-top:0}
+.tab-panel .list{margin:0;padding-left:20px}
+.tab-panel .list li{margin:0 0 3px}
+.lab-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media(max-width:600px){.lab-members{grid-template-columns:1fr}.tab-menu button{padding:8px 10px;font-size:13px}}
+/* Keep small annotations aligned with the surrounding text. */
+sup{vertical-align:baseline;font-size:75%;line-height:inherit}
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#about">Byeong Kil <span>Lee</span>, Ph.D.</a><button aria-controls="nav" aria-expanded="false" class="menu-toggle" onclick="let n=document.getElementById('nav');let o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰ Menu</button>
+        <nav aria-label="Main navigation" class="nav" id="nav">
+          <a href="#lab">Research Lab</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#service">Services</a><a href="#news">News</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <!-- ==================== About Me ==================== -->
+      <section class="section" id="about">
+        <div class="wrap two">
+          <div class="about-layout">
+            <div class="portrait-frame">
+              <div class="portrait-placeholder">
+                <span style="font-size:38px">◯</span><strong>Faculty Photo</strong><span>Place your photo as<br/><code>profile.jpg</code></span>
+              </div>
+              <img alt="Photos" onerror="this.style.display='none'" src="anigif_0128_2025.gif"/>
+            </div>
+            <div class="about-info">
+              <span class="tag">ABOUT</span>
+              <h2>Byeong Kil Lee, Ph.D.</h2>
+              <p class="about-title"><strong>Associate Professor</strong></p>
+
+              <ul class="list about-contact">
+                <li><strong>Email:</strong> blee at uccs dot edu</li>
+                <li><strong>Phone:</strong> 719-255-4565</li>
+                <li><strong>Website:</strong> <a href="https://blee0314.github.io/" target="_blank" rel="noopener">https://blee0314.github.io/</a></li>
+                <li><strong>Address:</strong> Department of Electrical and Computer Engineering, University of Colorado, Colorado Springs (UCCS). 1420 Austin Bluffs Pkwy, Colorado Springs, CO 80918, USA</li>
+                <li><strong>Office:</strong> <a href="location.jpg" target="_blank" rel="noopener"><strong>AEC 304</strong></a></li>
+                <li><strong>Office hours:</strong> Mon/Wed 12:15-1:15 pm or by appointment. <span style="color:#008000">Drop-ins welcome!</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Research Areas ==================== -->
+      <section class="section" id="research">
+        <div class="wrap">
+          <p>Dr. Lee is an Associate Professor in the Department of Electrical and <strong>Computer Engineering</strong> at the University of Colorado, Colorado Springs (UCCS). He obtained his Ph.D. in <strong>Computer Engineering</strong> at the University of <span style="color:#e67e22">Texas</span> at Austin in 2005. His research interests include computer architecture, deep-learning-based intelligent computing (AI computing), application-specific embedded systems (mobile processors), deep-learning architecture and acceleration, cyber security, cyber-physical systems, workload characterization of emerging applications, data analysis, parallel computing and parallel architecture design, performance modeling, low power design, early-stage power estimation, and FPGA (prototyping only). Before joining the faculty at UCCS, he worked for <strong>Samsung&#xA0;</strong>(mobile division) as a Vice President for 5 years, and he was an assistant professor at the University of <span style="color:#e67e22">Texas</span> at San Antonio (<strong>UTSA</strong>) for 4 years. Also, he was a senior design engineer and senior research staff at <strong>TI</strong> (<span style="color:#e67e22">Texas</span> Instruments) and ADD (Agency for Defense Development) for 5 and 10 years, respectively. When he was at Samsung, he worked as an adjunct professor at Sungkyunkwan University (SKKU) for 2 years. His research has been published in several international conferences and journals, and he is also a reviewer for conferences and journals. He serves on the technical program committee and organizing committee of several conferences and workshops, such as ISCA, ISPASS, IISWC, ICCD, HPCA, ASAP, PACT, ICPP, IPCCC, and UCAS.</p>
+        </div>
+      </section>
+
+      <!-- ==================== Recent News ==================== -->
+      <section class="section compact-section" id="recent-news">
+        <div class="wrap">
+          <h2>Recent News</h2>
+          <ul class="list">
+            <li>On the UCCS News: <a href="https://news.uccs.edu/2026/06/02/uccs-recognized-for-achievements-in-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=uccs-recognized-for-achievements-in-ai" target="_blank" rel="noopener">UCCS recognized for achievements in AI</a></li>
+            <li><strong>Professor Yeong-seok Seo</strong> (a visiting professor, 2026-2027) &ndash; welcome to UCCS (LiCA)!</li>
+            <li>Papers accepted: <a href="https://ipccc.org/" target="_blank" rel="noopener"><strong>IPCCC 2026</strong></a>, <a href="https://iiswc.org/iiswc2026/" target="_blank" rel="noopener"><strong>IISWC 2026</strong></a>, <a href="https://icpe2026.spec.org/" target="_blank" rel="noopener"><strong>ICPE 2026</strong></a> <sup style="color:#008000"><em>Best Paper Award Nomination</em></sup>, <a href="https://acc2026.a2c2.org/" target="_blank" rel="noopener"><strong>ACC 2026</strong></a>, <a href="https://mipr2026.org/" target="_blank" rel="noopener"><strong>MIPR 2026</strong></a>, <a href="https://2026.asap-conf.org/" target="_blank" rel="noopener"><strong>ASAP 2026</strong></a></li>
+            <li>Congratulations, <strong>Dr. Shafayat Mowla Anik</strong>, on his successful defense</li>
+            <li><a href="CU_award_2026.jpg" target="_blank" rel="noopener"><strong>AI Recognition Award</strong></a> from CU System, &ldquo;AI for Scholarly &amp; Creative Work&rdquo;</li>
+            <li>Technical program committees: <a href="https://www.iccd-conf.com/home.html" target="_blank" rel="noopener">ICCD 2026</a>, <a href="https://www.ipccc.org/" target="_blank" rel="noopener">IPCCC 2026</a>, <a href="https://www.iaria.org/conferences2026/AISyS26.html" target="_blank" rel="noopener">AISyS 2026</a>, <a href="https://biomedicalimaging.org/2026/" target="_blank" rel="noopener">ISBI 2026</a></li>
+            <li><a href="T-award25.jpg" target="_blank" rel="noopener"><strong>Teaching Award</strong></a> from the College, &ldquo;2024-2025 Teacher of the Year&rdquo;</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== Student Research Recruitment ==================== -->
+      <section class="section compact-section" id="students">
+        <div class="wrap">
+          <h2>Looking for Graduate/Undergraduate Students for Research</h2>
+          <ul class="list">
+            <li>Research on Computer Architecture, Deep Learning, Performance Modeling, etc.</li>
+            <li>Welcome undergraduate students who want to gain research experience &ndash; email me.</li>
+            <li>Feel free to contact me if you need an advisor for your Master&rsquo;s or Ph.D. degree &ndash; <em>part-time or full-time.</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== Classes ==================== -->
+      <section class="section compact-section" id="classes">
+        <div class="wrap">
+          <h2>Classes</h2>
+          <ul class="list">
+            <li>ECE 4222/5222 (UG/G): <a href="ECE4222_5222_Fall_2026_One_page.pdf" target="_blank" rel="noopener">Deep Learning</a> <sup><a href="ECE4222_5222_Fall_2026_v1.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Fall semester</em></sup></li>
+            <li>ECE 4480/5480 (UG/G): <a href="ECE4480_5480_One_page.pdf" target="_blank" rel="noopener">Computer Architecture and Design</a> <sup><a href="ECE4480_5480_2024_Spring.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Spring semester</em></sup></li>
+            <li>ECE 4450/5450 (UG/G): <a href="ECE4450_5450_Fall_2026_One_page.pdf" target="_blank" rel="noopener">Advanced Computer Architecture</a> <sup><a href="ECE4450_5450_Fall_2026.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Fall semester</em></sup></li>
+            <li>ECE 2411 (UG): <a href="ECE2411_One_page.pdf" target="_blank" rel="noopener">Logic Circuits II</a> <sup><a href="ECE2411_Fall_2026.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every semester</em></sup></li>
+            <li>ECE 9X00 (UG/G): <a href="ECE9X00_Any_semester_One_page.pdf" target="_blank" rel="noopener">Independent Study</a> for undergraduate/graduate students (1,2 or 3 credits) <sup><em>any semester</em></sup></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== Research Opportunities ==================== -->
+      <section class="section compact-section" id="opportunities">
+        <div class="wrap">
+          <h2>Research Opportunities @<span style="color:#e67e22">L<em>i</em>CA</span> <strong>(Laboratory for <em>Intelligent </em>Computer Architecture)</strong></h2>
+          <p><em>(For current or prospective graduate/undergraduate students or for those who want to do research)</em></p>
+          <p>Don&rsquo;t hesitate to contact me with your resume if you are interested in research on computer architecture, deep learning computing, architecture and acceleration, embedded processors, and performance modeling. One should have programming skills and a passion for research.</p>
+        </div>
+      </section>
+
+      <!-- ==================== Tabbed Academic Information ==================== -->
+      <div class="academic-tabs wrap" id="academic-tabs">
+        <div class="tab-menu" role="tablist" aria-label="Academic information">
+          <button type="button" role="tab" id="tab-lab" aria-controls="lab" aria-selected="true" tabindex="0">Research Lab</button>
+          <button type="button" role="tab" id="tab-publications" aria-controls="publications" aria-selected="false" tabindex="-1">Publications</button>
+          <button type="button" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button>
+          <button type="button" role="tab" id="tab-service" aria-controls="service" aria-selected="false" tabindex="-1">Services</button>
+          <button type="button" role="tab" id="tab-news" aria-controls="news" aria-selected="false" tabindex="-1">News</button>
+        </div>
+
+        <!-- ==================== Research Lab ==================== -->
+        <div class="tab-panel" id="lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="0">
+          <h2>Laboratory for <em>Intelligent</em> Computer Architecture(<span style="color:#e67e22">L<em>i</em>CA</span>) <sup style="color:#777;font-weight:normal"><em>Located at AEC 316</em></sup></h2>
+          <h3>Research Interests:</h3>
+          <p>computer architecture, deep-learning-based intelligent computing (AI computing), application-specific embedded systems (mobile processors), deep-learning architecture and acceleration, cyber security, cyber-physical systems, workload characterization of emerging applications, data analysis, parallel computing and parallel architecture design, performance modeling, low power design, early-stage power estimation, and FPGA (prototyping only).</p>
+          <h3>Professor:</h3>
+          <p>Byeong Kil Lee <sup style="color:#e67e22">&#51060;&#48337;&#44600; (李炳佶) <em>CU AI Recognition Award 2026, Outstanding Teaching Award 2024-2025 and 2020-2021</em></sup></p>
+          <h3>Affiliated Researcher:</h3>
+          <p>Jerome J. Malone, Ph.D.</p>
+          <div class="lab-members">
+            <div class="member-group">
+              <h3>Graduate Students:</h3>
+              <ul class="list">
+                <li>John Williams</li>
+                <li>Shafayet Mowla Anik <sup style="color:#e67e22"><em>Graduate Dean Doctoral Award (2024-2025)</em></sup></li>
+                <li>Kevyn Kelso</li>
+                <li>Jeffrey Moe</li>
+                <li>Caleb Hill <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Jared Smit <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Marina Villalba Carballo <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Joshua Chism <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Haider Khan</li>
+                <li><span style="color:#777">Muhammad Ali Khaliq</span></li>
+              </ul>
+            </div>
+            <div class="member-group">
+              <h3>Undergraduate Students:</h3>
+              <ul class="list">
+                <li>Syndeed Ayman</li>
+                <li>Jaedon Snyder <sup style="color:#e67e22"><em>ARCS Scholar (2026-2027)</em></sup></li>
+                <li>Jourdan Rampoldi</li>
+                <li>Malachi Campbell</li>
+                <li>Daniel Miller</li>
+                <li>Lisa Aragon <sup style="color:#e67e22"><em>ARCS Scholar (2024-2025)</em></sup></li>
+                <li>Judah Small <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Adam Smith</li>
+                <li>Tristan Lee <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Kevyn Kelso <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Sam Peters <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Joshua Essler <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Joe Tran <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Autumn Knight <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>Jordan Pattee <sup style="color:#e67e22"><em>ECE Outstanding Student Award (2020)</em></sup> <sup style="color:#777"><em>Graduated</em></sup></li>
+                <li>William Ross <sup style="color:#777"><em>Graduated</em></sup></li>
+              </ul>
+            </div>
+            <div class="member-group">
+              <h3>Prior Research Members @UTSA:</h3>
+              <ul class="list">
+                <li>Monobrata Debnath</li>
+                <li>Nilufar Ferdous</li>
+                <li>Darrell Williams</li>
+                <li>Robert Maxwell</li>
+                <li>Jie Luo (&ldquo;Roger&rdquo;)</li>
+                <li>Ho Young Kim (&ldquo;Derek&rdquo;)</li>
+                <li>Fahian Ahmed</li>
+                <li>Saarvaani Vadlamani</li>
+                <li>Naveen Davanam</li>
+                <li>Satish Raghunath</li>
+                <li>Lakshmi Deepika Bobbala</li>
+                <li>Javier Salvatierra</li>
+                <li>Saddam Quirem</li>
+                <li>Kathlene Hurt</li>
+                <li>Dallas Davis</li>
+                <li>Tanner Ricks</li>
+                <li>Ankil Patel</li>
+              </ul>
+            </div>
+            <div class="member-group">
+              <h3>Visiting Scholars:</h3>
+              <ul class="list">
+                <li>Prof. Yeong-Seok Seo (Yeungnam University, Korea)</li>
+                <li>Prof.Dr. Gak Min (Korean Broadcasting System, Korea)</li>
+                <li>Prof. Young Kyu Choi (Korea University of Technology and Education)</li>
+                <li>Prof. Bum Joo Shin (Pusan National University, Korea)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== Publications ==================== -->
+        <div class="tab-panel" id="publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="0">
+          <!-- Books and Book Chapters -->
+          <h3>Books and Book Chapters</h3>
+          <ul class="list">
+            <li>Byeong Kil Lee, <a href="https://www.amazon.com/Realizing-Complex-System-Design-Management/dp/1032036532" target="_blank" rel="noopener">Realizing Complex Integrated Systems</a>, 1st Edition CRC Press – a book chapter, Part 3 System Analysis – Chapter 17 Performance Evaluation, 2025</li>
+            <li>Charles H. Roth, Lizy Kurian John and Byeong Kil Lee, <a href="https://www.amazon.com/Digital-Systems-Design-Verilog-MindTap-ebook/dp/B00MEPA3KG" target="_blank" rel="noopener">Digital Systems Design using Verilog</a>, Publishing company: Cengage Learning, 2015</li>
+          </ul>
+
+          <!-- Journal Articles -->
+          <h3>Journal Articles</h3>
+          <ul class="list">
+            <li>S. Anik, B. Lee, J. Ryoo, “Layer-Matched Performance Analysis of Optimized 3D Diffusion Models across GPU Generations,” ACM Transactions on Modeling and Performance Evaluation of Computing Systems (ToMPECS), 2026. (under review)</li>
+            <li>Jerry Malone and Byeong Kil Lee, “Performance and Computational Efficiency of LMS Adaptive Volterra Equalizers for Nonlinear TWTA Distortion in Satellite Communications,” in IEEE Access, vol. 12, pp. 149740-149759, 2024</li>
+            <li>Shafayat Anik, Kevyn Kelso, B. Lee, “Efficient Layer Optimizations for Deep Neural Networks,” International Journal of Soft Computing and Engineering, 2024</li>
+            <li>Lily Young, James Richardson York, and Byeong Kil Lee, “Implications of Deep Compression with Complex Neural Networks,” International Journal of Soft Computing and Engineering (IJSCE), vol. 13, Issue 3, pp.1-6, July 2023</li>
+            <li>Jordan Pattee, Shafayat Anik, and Byeong Kil Lee, “Performance Monitoring Counter based Intelligent Malware Detection and Design Alternatives,” IEEE Access, 2022.</li>
+            <li>Byeong Kil Lee, “Workload Pruning for Effective Architecture Exploration,” International Journal of Soft Computing and Engineering (IJSCE), vol.8, Issue 6, March 2019</li>
+            <li>Ho Young Kim, Robert Maxwell, Ankil Patel, and Byeong Kil Lee, “Performance Evaluation of Multi-Threaded System vs. Chip-Multi-Processor System,” International Journal of Computer Technology and Electronics Engineering (IJCTEE), vol.2, Issue 4, pp.10-17, August 2012</li>
+            <li>Fahian Ahmed, Saddam Quirem, Gak Min and Byeong Kil Lee, “Hotspot Analysis Based Partial CUDA Acceleration of HMMER 3.0 on GPGPUs,” International Journal of Soft Computing and Engineering (IJSCE), vol.2, Issue 4, pp.91-95, September 2012</li>
+            <li>Satish Raghunath, Lakshmi Deepika Bobbala, Naveen Davanam, and Byeong Kil Lee, “Divide-and-Conquer Way Access for Low Power Mobile Caches,” International Journal of Computer and Electrical Engineering (IJCEE), vol.3, No.2, pp.297-302, 2011</li>
+            <li>Lakshmi Deepika Bobbala, Monobrata Debnath and Byeong Kil Lee, “Composite Pseudo Associative Cache with Victim Cache for Mobile Processors,” Journal of Computer Science 7 (10): pp. 1448-1457, 2011</li>
+            <li>Byeong Kil Lee, “Exploiting Statically Identified ILP for Network Processor Applications,” International Journal of Computer and Electrical Engineering (IJCEE), vol. 2, no. 5, pp. 830-837, October 2010</li>
+            <li>Byeong Kil Lee and Lizy Kurian John, “Hardware Acceleration for Media/Transaction Applications in Network Processors,” IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 17, no. 12, pp.1691-1697, December 2009</li>
+            <li>Byeong Kil Lee, Lizy Kurian John and Eugene John, “Architectural Enhancements for Network Congestion Control Applications,” IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 14, pp. 609- 615, 2006</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “Implications of Executing Compression/Encryption Applications on General Purpose Processors,” IEEE Transactions on Computers, vol. 54, pp. 917-922, 2005</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on Perspective Display Using 3D Elevation Data with 2D Information Overlay,” Journal of The Korean Society of Broadcast Engineers, vol. 2, pp. 36-43, 1997</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on the GIS Feature and Attribute Coding Scheme,” Journal of The Korean Society for Geo-Spatial Information System, vol. 3, pp. 63-74, 1995</li>
+            <li>Byeong Kil Lee, Soonja Kim, Youngho Ha, “Space-variant B-spline functions for Image Interpolation,” The Transactions of Korean Institute of Electrical Engineers, vol. 40, pp. 394-401, 1991.</li>
+          </ul>
+
+          <!-- Refereed Conference Papers / Technical Reports -->
+          <h3>Refereed Conference Papers / Technical Reports</h3>
+          <ul class="list">
+            <li>T Ha, SM Anik, DY Lee, BK Lee, J Ryoo, “Temporal-Attention Head Specialization During Video Diffusion Training,” ICLR 2027 (under review)</li>
+            <li>Shafayat Mowla Anik, Yongchan Jung, Jeeho Ryoo, Byeong Kil Lee, “Dead on Arrival: Characterizing and Protecting Against Dead-Entry TLB Misses in GPU Microarchitectures,” IEEE International Performance Computing and Communications Conference (IPCCC), 2026</li>
+            <li>Dazhi Yang, Shafayat Mowla Anik, Byeong Kil Lee, Jeeho Ryoo, “Activation Concentration: Characterizing Column-Level Output Sparsity Across Diffusion Model Architectures,” IEEE International Symposium on Workload Characterization (IISWC), 2026</li>
+            <li>Y Jung, SM Anik, BK Lee, J Ryoo, “RH+: Row-Hit-Optimized Scheduling for PIM-based LLM Inference,” IEEE International Conference on Application-specific Systems, Architectures, and Processors (ASAP), 2026</li>
+            <li>W. Zhang, Y. Jung, S. Anik, F Xiao, E. Chuluunbaatar, B. Lee, and J. Ryoo, “Lesion-DDPM: Lesion-Enhanced 3D Diffusion for MS MRI Synthesis,” IEEE International Conference on Multimedia Information Processing and Retrieval, 2026</li>
+            <li>J. Ryoo, Y. Jung, M. Khaliq, W. Zhang, B. Lee, “Performance Analysis and Optimization of 3D Generative Diffusion Models across GPU Architectures,” IEEE International Conference on Performance Engineering (ICPE), May 2026 [Best paper award nomination]</li>
+            <li>Muge Zhang, Muhammad Ali Khaliq, Jamal Alsakran, Byeong Kil Lee, and Jeeho Ryoo, “Structural MRI Synthesis for Alzheimer’s Disease via Conditional Diffusion on Anatomical Masks,” IEEE International Conference on Multimedia Information Processing and Retrieval, 2025</li>
+            <li>Daniel Miller and Byeong Kil Lee, “Appearance-Based Gaze Estimation with Deep Learning for Interactive Digital Signage”, International Conference on Image Processing, Computer Vision &amp; Pattern Recognition, 2025</li>
+            <li>Caleb Hill and Byeong Kil Lee, “Classification of Radio Signal Modulations using Convolutional Neural Network,” The 23rd International Conference on Wireless Networks, July 2024</li>
+            <li>Adam Smith, Judah Small, and Byeong Kil Lee, “Implications for Designing Hawks Detection with Data Augmentation and Network Optimizations,” The 28th International Conference on Image Processing, Computer Vision, &amp; Pattern Recognition, July 2024</li>
+            <li>Shafayat Anik and Byeong Kil Lee, “Access Pattern Characterization of Last-level Cache for Effective Replacement,” 2022 International Conference on Computational Science and Computational Intelligence, December 2023</li>
+            <li>Joe Tran and Byeong Kil Lee, “EFI: Cache Replacement Policy using Eviction Frequency Integration,” The 21st International Conference on Embedded Systems, Cyber-physical Systems, &amp; Applications, July 2023</li>
+            <li>Lily Young and Byeong Kil Lee, “A Reinforcement Learning Approach to Training Chess Engine Neural Networks,” The 25th International Conference on Artificial Intelligence, July 2023</li>
+            <li>Jared Smit, Byeong Kil Lee, “Automatic Music Mastering using Deep Learning,” 9th Annual Conf. on Computational Science &amp; Computational Intelligence, December 2022</li>
+            <li>Shafayat Anik and Byeong Kil Lee, “Trace Characterization based Cache Replacement Policy,” IEEE IPCCC 2022</li>
+            <li>Kevyn Kelso and Byeong Kil Lee, “Accordion Autoencoders (A2E) for Generative Classification with Low Complexity Network,” International Symposium on Computational Intelligence, December 2021</li>
+            <li>Tristan Lee, Byeong Kil Lee, “Splatter: An Efficient Sparse Image Convolution for Deep Neural Networks,” International Symposium on Computational Intelligence, December 2021</li>
+            <li>Joshua Chism and Byeong Kil Lee, “Performance Characterization of Supervision on Knowledge Distillation,” Future Technologies Conference, 2021</li>
+            <li>Marina Villalba Carballo and Byeong Kil Lee, “Accuracy-aware Structured Filter Pruning for Deep Neural Networks,” CSCI 7th International Symposium on Artificial Intelligence, December 2020</li>
+            <li>Autumn Knight and Byeong Kil Lee, “Performance Analysis of Network Pruning for Deep Learning based Age-Gender Estimation,” CSCI 7th International Symposium on Signal &amp; Image Processing, Computer Vision &amp; Pattern Recognition, December 2020</li>
+            <li>Jordan Pattee and Byeong Kil Lee, “Design Alternatives for Performance Monitoring Counter based Malware Detection,” IEEE International Performance Computing and Communication Conference, November 2020</li>
+            <li>Jordan Pattee and Byeong Kil Lee, “Intelli-dynamic Malware Detection Based on Processor Behaviors,” ITNG 11th International Symposium on Cybersecurity, April 2020</li>
+            <li>Jordan Pattee and Byeong Kil Lee, “Implications for hardware Acceleration of Malware Detection,” IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP), July 2019</li>
+            <li>Jordan Pattee and Byeong Kil Lee, “Feature Characterization Based on Processor Behaviors of Malwares,” International Conference on Data Intelligence and Security (ICDIS), June 2019 [Best Poster Paper Award]</li>
+            <li>William Ross and Byeong Kil Lee, “Effective Data Placement to Reduce Cache Thrashing in Last Level Cache,” International Conference on Information Technology New Generation (ITNG 2019) – High Performance Computer Architecture track, April, 2019</li>
+            <li>Jungsoo Kim, Hansu Cho, Seungwook Lee, Byeong Kil Lee, Parisa Razaghi, Xinnian Zheng and Andreas Gerstlauer, “A Scalable Simulation Framework for Network/System Co-Simulation,” Design Automation Conference (DAC), 2015</li>
+            <li>Nilufar Ferdous, Monobrata Debnath, Byeong Kil Lee and Eugene John, “Exploiting Reuse-Frequency with Speculative and Dynamic Updates in an Enhanced Directory Based Coherence Protocol,” International Conference on Parallel and Distributed Processing Techniques and Applications (PDPTA), 2014</li>
+            <li>Nilufar Ferdous,Byeong Kil Lee and Eugene John, “Performance Enhancement in Shared-Memory Multiprocessors using Dynamically Classified Sharing Information,” 33rd IEEE International Performance Computing and Communication Conference (IEEE IPCCC), 2014</li>
+            <li>Kathlene Hurt and Byeong Kil Lee, “Proposed Enhancements to Fixed Segmented LRU Cache Replacement Policy,” 32nd IEEE International Performance Computing and Communication Conference (IEEE IPCCC), 2013</li>
+            <li>Jie Luo, Kathlene Morales, Byeong Kil Lee, Eugene John and Young Kyu Choi, “Performance-Sensitivity and Performance-Similarity Based Workload Reduction,” 31st IEEE International Performance Computing and Communications Conference (IEEE IPCCC), December 2012</li>
+            <li>Saddam Quirem and Byeong Kil Lee, “AES Decryption Using Warp-Synchronous Programming,” 31st IEEE International Performance Computing and Communications Conference (IEEE IPCCC), December 2012</li>
+            <li>Kathlene Hurt and Byeong Kil Lee, “Fixed Segmented LRU Cache Replacement Scheme with Selective Caching,” 31st IEEE International Performance Computing and Communications Conference (IEEE IPCCC), December 2012</li>
+            <li>Fahian Ahmed, Byeong Kil Lee, Bum Joo Shin, Duk Soo Son, Young Choon Woo and Wan Choi, “Performance Hotspot Based CUDA Acceleration,” International SoC Design Conference (ISOCC 2012), November 2012</li>
+            <li>Savithra Eratne, Eugene John, Byeong Kil Lee, “Reducing Thermal Hotspots in Microprocessors with Expanded Component Sizing,” International Midwest Symposium on Circuits and systems, 2012</li>
+            <li>Jie Luo, Yilin Zhang, Saarvaani Vadlamani and Byeong Kil Lee, “Performance-Sensitivity-based Workload Tailoring for Effective Design Exploration,” 9th International Conference on Information Technology New Generation (ITNG 2012) – High Performance Computer Architecture track, April, 2012</li>
+            <li>Fahian Ahmed, Saddam Quirem, Bumjoo Shin, Youngchoon Woo, Dukjoo Son and Byeong Kil Lee, “A Study of CUDA Acceleration and Impact of Data Transfer Overhead in Heterogeneous Environment,” International Workshop on Unique Chips and Systems (UCAS-7), 2012</li>
+            <li>Monobrata Debnath, Ankil Patel and Byeong Kil Lee, “A Study on Performance Impact of Network Delay in Chip Multi Processors,” International Workshop on Unique Chips and Systems (UCAS-7), 2012</li>
+            <li>Saddam Quirem, Fahian Ahmed and Byeong Kil Lee, “CUDA Acceleration of P7Viterbi Algorithm in HMMER 3.0,” The 30th IEEE. International Performance Computing and Communications Conference (IPCCC 2011), November 2011</li>
+            <li>Naveen Davanam, Ho Young Kim, Byeong Kil Lee and Eugene John, “Sensitivity Analysis on Hardware Resources in SMT Processors,” The 2011 International Conference on Computer Design (CDES’11), 2011</li>
+            <li>Claudia Romo, Savithra Eratne, Eugene John, and Byeong Kil Lee, “Leakage – Delay Tradeoff in Wide-Bit Nanoscale CMOS Adders,” The 2011 International Conference on Computer Design (CDES’11), 2011</li>
+            <li>Bobbala Lakshmi Deepika and Byeong Kil Lee, “Hybrid-way Cache for Mobile Processors,” 8th International Conference on Information Technology New Generation (ITNG 2011) – High Performance Computer Architecture track, April, 2011</li>
+            <li>Satish Raghunath and Byeong Kil Lee, “Selection of Representative Simulation Point using Performance Metric based Similarity,” Sixth workshop on Unique Chips and System (UCAS-6), December 2010</li>
+            <li>Satish Raghunath and Byeong Kil Lee, “Effective Workload Reduction for Early-stage Power Estimation,” International SoC Design Conference (ISOCC 2010), November 2010</li>
+            <li>Satish Raghunath, Naveen Davanam, Bobbala Lakshmi Deepika and Byeong Kil Lee, “Way-Load Balancing Scheme for Mobile Cache LRU Replacement,” The 23rd IEEE International SOC Conference (IEEE SOCC 2010), September 2010</li>
+            <li>Bobbala Lakshmi Deepika, Javier Salvatierra and Byeong Kil Lee, “Composite Pseudo-Associative Cache for Mobile Processors,” The 18th IEEE International Symposium on Modeling, Analysis and Simulation of Computer and Telecommunication Systems (MASCOTS 2010), August 2010</li>
+            <li>Byeong Kil Lee, Satish Raghunath and Eugene John, “Architectural Sensitivity Analysis on Network Workloads,” The 2010 International Conference on Computer Design (CDES’10), July 2010</li>
+            <li>Savithra Eratne, Claudia Romo, Eugene John and Byeong Kil Lee, “Leakage and Access Time Tradeoffs for Cache in High Performance Microprocessors,” The 2010 International Conference on Computer Design (CDES’10), July 2010</li>
+            <li>Naveen Davanam and Byeong Kil Lee, “Towards Smaller-sized Cache for Mobile Pro-cessors using Shared Set-associativity,” 7th International Conference on Information Technology New Generation (ITNG 2010) – High Performance Computer Architecture track, Las Vegas, April 2010</li>
+            <li>Monobrata Debnath, Byeong Kil Lee and Wei-Ming Lin, “Prioritized Out-of-Order Instruction Dispatching Techniques for Simultaneous Multi-Threading (SMT) Processors,” IEEE Real-Time Systems Symposium (RTSS ’09), December 2009</li>
+            <li>Byeong Kil Lee and Bhasi Kaithamana, “Verification of Full-custom Blocks using Symbolic Simulation,” TI Symposium on Digital Verification, 2007</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, Eugene John, “Architectural Support for Accelerating Congestion Control Applications in Network Processors,” IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP’05) 2005</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “NpBench: A Benchmark Suite for Control plane and Data plane Applications of Network Processors,” International Conference on Computer Design (ICCD ’03), October 2003</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “Development and Characterization of Control-plane Network Workloads,” TR-030827-01, UT-Austin, 2003</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “Memory characteristics of Compression/Encryption Applications,” TR-020315, UT-Austin, 2002</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “Access Time and Power Characteristics of Various Future File Configurations,” TR-020821-01, UT-Austin, 2002</li>
+            <li>Byeong Kil Lee, Lizy Kurian John, “Implications of programmable general-purpose processors for compression/encryption applications,” 13th IEEE Conference on Application-specific Systems, Architectures and Processors (ASAP ’02), July 2002</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Report on Design and Display Technique for Situation Display,” ADD Technical Report, GEDC-509-990932, 1999.</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on Situation and Geographic Information System,” ADD Technical Report, CESD-509-970664, 1997.</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “Advanced Raster Map and Its Application,” Proceedings of Geo Spatial Information Age (USA), 1997</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on Perspective Display Using 3D Elevation Data with 2D Information Overlay,” Proceedings of Image Processing Workshop, pp. 281-286, 1997</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “Compression of the Vector Restored Raster Graphics(VRRG),” Proceedings of Image Processing Workshop, 1995.</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on Ray-tracing Approach to perspective Image Display,” Proceedings of The Korean Signal Processing Conference, pp. 81-86, 1994</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on Self-Organized Distributed Networks for Terrain Elevation Data Compression and Storage,” Proceedings of The Korean Institute of Telematics and Electronics Conference, pp. 569-1572, 1994</li>
+            <li>Byeong Kil Lee, Sangzee Lee, “A Study on the Comparison of the Digitized Raster Map Using Vector Quantizer,” Proceedings of The Korean Signal Processing Conference, pp. 179-183, 1994</li>
+            <li>Byeong Kil Lee, Youngho Ha, “Locally adaptive Image resampling using new spline functions,” Proceedings of The Korean Signal Processing Conference, pp. 370-374, 1990</li>
+          </ul>
+
+          <!-- Benchmark Suite Release -->
+          <h3>Benchmark Suite Release</h3>
+          <ul class="list">
+            <li>Network processor benchmark suite, NpBench, release, 2003 (Released to universities/industries around the world)</li>
+          </ul>
+
+          <!-- Software Registration -->
+          <h3>Software Registration</h3>
+          <ul class="list">
+            <li>A Program on Fast 3D Perspective Display Algorithm”, # 9701121083, 1997 Korea</li>
+            <li>A Program on Fine Image Interpolation Algorithm”, # 9701122498, 1997 Korea</li>
+          </ul>
+        </div>
+
+        <!-- ==================== Teaching ==================== -->
+        <div class="tab-panel" id="teaching" role="tabpanel" aria-labelledby="tab-teaching" tabindex="0">
+          <ul class="list">
+            <li>ECE 4222/5222 (UG/G): <a href="ECE4222_5222_Fall_2026_One_page.pdf" target="_blank" rel="noopener">Deep Learning</a> <sup><a href="ECE4222_5222_Fall_2026_v1.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Fall semester</em></sup></li>
+            <li>ECE 4480/5480 (UG/G): <a href="ECE4480_5480_One_page.pdf" target="_blank" rel="noopener">Computer Architecture and Design</a> <sup><a href="ECE4480_5480_2024_Spring.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Spring semester</em></sup></li>
+            <li>ECE 4450/5450 (UG/G): <a href="ECE4450_5450_Fall_2026_One_page.pdf" target="_blank" rel="noopener">Advanced Computer Architecture</a> <sup><a href="ECE4450_5450_Fall_2026.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every Fall semester</em></sup> <em>New class</em></li>
+            <li>ECE 2411 (UG): <a href="ECE2411_One_page.pdf" target="_blank" rel="noopener">Logic Circuits II</a> <sup><a href="ECE2411_Fall_2026.pdf" target="_blank" rel="noopener">[syllabus]</a></sup> <sup><em>every semester</em></sup></li>
+            <li>ECE 9X00 (UG/G): <a href="ECE9X00_Any_semester_One_page.pdf" target="_blank" rel="noopener">Independent Study</a> for undergraduate/graduate students (1,2 or 3 credits) <sup><em>any semester</em></sup></li>
+          </ul>
+          <ul class="list" style="margin-top:10px">
+            <li><em>Please contact me if you are interested in any topics on computer engineering</em></li>
+          </ul>
+        </div>
+
+        <!-- ==================== Services ==================== -->
+        <div class="tab-panel" id="service" role="tabpanel" aria-labelledby="tab-service" tabindex="0">
+          <!-- General Co-Chair -->
+          <h3>General Co-Chair</h3>
+          <ul class="list">
+            <li>IEEE Workshop on Unique Chips and Systems (UCAS 2009-2012)</li>
+          </ul>
+
+          <!-- Program Committee Member -->
+          <h3>Program Committee Member</h3>
+          <ul class="list">
+            <li>International Symposium on Computer Architecture (ISCA, 2023, 2021)</li>
+            <li>IEEE International Conference on Computer Design – Processor Architecture Track (ICCD 2009-2013, 2022-2025)</li>
+            <li>IEEE International Conference on Parallel Processing – Performance Models Track (ICPP, 2013, 2020,2021)</li>
+            <li>IEEE International Performance Computing and Communications Conference (IPCCC, 2018-2025)</li>
+            <li>International Conference on Application-specific Systems, Architectures, and Processors (ASAP, 2019-2021)</li>
+            <li>International Conference on Information Technology New Generation (ITNG, 2011-2013, 2018-2021)</li>
+            <li>International Conference on Data Intelligence and Security (ICDIS, 2018-2021)</li>
+            <li>International Symposium on Cybersecurity (2019, 2020)</li>
+            <li>Intelligence Systems Conference (Intellisys, 2019-2025)</li>
+            <li>Computing Conference (2019-2025)</li>
+            <li>Future Technologies Conference (2021-2025)</li>
+            <li>IEEE International Workshop on “Distributed and Intelligent Systems (2021)</li>
+            <li>IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS, 2013)</li>
+            <li>IEEE Workshop on Unique Chips and Systems (UCAS, 2005-2012)</li>
+            <li>IEEE Workshop on Thermal Modeling and Management (TEMM 2011)</li>
+            <li>IEEE International Symposium on Workload Characterization (IISWC 2006)</li>
+          </ul>
+
+          <!-- Organizing Committee Member -->
+          <h3>Organizing Committee Member</h3>
+          <ul class="list">
+            <li>IEEE International Conference on Parallel Architectures and Compilation Techniques (PACT 2012, 2020, 2021)</li>
+            <li>IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS 2004-2013)</li>
+            <li>IEEE International Symposium on High-Performance Computer Architecture (HPCA-17, 2011)</li>
+            <li>IEEE International Symposium on Workload Characterization (IISWC 2005, 2006, 2008-2010)</li>
+            <li>IEEE Workshop on Unique Chips and Systems (UCAS, 2005-2010)</li>
+            <li>IEEE International Workshop on Workload Characterization (WWC, 2001-2004)</li>
+          </ul>
+
+          <!-- Reviewer of Various Journals and Conference -->
+          <h3>Reviewer of Various Journals and Conference</h3>
+          <ul class="list">
+            <li>IEEE Transaction on Computer (2002, 2005, 2009, 2010, 2019)</li>
+            <li>IEEE Transaction on VLSI (2005, 2010)</li>
+            <li>IEEE Transaction on Dependable and Secure Computing (2019, 2020)</li>
+            <li>IEEE Transaction on Services Computing (2020)</li>
+            <li>IEEE Transaction on Multimedia (2004)</li>
+            <li>IEEE Transaction on Industrial Electronics (2011)</li>
+            <li>IEEE Computer Architecture Letters (2011)</li>
+            <li>ACM Transactions on Architecture and Code Optimization (2005, 2018)</li>
+            <li>International Journal of High-Performance Systems Architecture (IJHPSA, 2009)</li>
+            <li>Journal of Circuits, Systems, and Computers (JCSC, 2010)</li>
+            <li>Journal of Low Power Electronics (2010)</li>
+            <li>Journal of Cloud Computing (2019, 2020)</li>
+            <li>Journal of Signal Processing Systems (2019)</li>
+            <li>International Journal of Advancements in Computer Technology (2011)</li>
+            <li>IEEE International Conference on Computer Design (ICCD, 2008- 2010)</li>
+            <li>IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS, 2009)</li>
+            <li>IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS, 2006)</li>
+            <li>IEEE International Workshop on Unique Chips and Systems (UCAS, 2005-2009)</li>
+            <li>International Symposium on High-Performance Computer Architecture (HPCA, 2005)</li>
+            <li>IEEE International Symposium on Workload Characterization (IISWC, 2005, 2006)</li>
+            <li>International Conference on Parallel Architectures and Compilation Techniques (PACT, 2003)</li>
+            <li>IEEE/ACM International Symposium on Microarchitecture (2005)</li>
+            <li>SPEC International Conference on Performance Engineering (SIPEW, 2010)</li>
+            <li>ACM SIGPLAN Conference on Languages, Compilers and Tools for Embedded Systems (LCTES, 2010)</li>
+            <li>NSF Proposal Reviews (2012)</li>
+            <li>International Conference on Information Technology New Generation (ITNG, 2010-2011, 2018-2020)</li>
+            <li>International Conference on Data Intelligence and Security (ICDIS, 2018-2020)</li>
+            <li>IEEE International Performance Computing and Communications Conference (IPCCC, 2018-2020)</li>
+          </ul>
+
+          <!-- Session Chair -->
+          <h3>Session Chair</h3>
+          <ul class="list">
+            <li>International SoC Design Conference (ISOCC 2010)</li>
+            <li>IEEE Workshop on Unique Chips and Systems (UCAS 2010-2012)</li>
+            <li>International Conference on Application-specific Systems, Architectures, and Processors (ASAP, 2019)</li>
+          </ul>
+
+          <!-- Mentoring Service -->
+          <h3>Mentoring Service</h3>
+          <ul class="list">
+            <li>In cooperation with MentorNet and Texas Instruments (2007-2009)</li>
+          </ul>
+        </div>
+
+        <!-- ==================== News ==================== -->
+        <div class="tab-panel" id="news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
+          <ul class="list">
+            <li>On the UCCS News: <a href="https://news.uccs.edu/2026/06/02/uccs-recognized-for-achievements-in-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=uccs-recognized-for-achievements-in-ai" target="_blank" rel="noopener">UCCS recognized for achievements in AI</a></li>
+            <li><strong>Professor Yeong-seok Seo</strong>, welcome to LiCA as a visiting professor!</li>
+            <li>Papers accepted: <strong><a href="https://ipccc.org/" target="_blank" rel="noopener">IPCCC 2026</a>,</strong> <a href="https://iiswc.org/iiswc2026/" target="_blank" rel="noopener">IISWC 2026</a>, <a href="https://icpe2026.spec.org/" target="_blank" rel="noopener"><strong>ICPE 2026</strong></a> <sup style="color:#008000"><em>Best Paper Award Nomination</em></sup>, <a href="https://acc2026.a2c2.org/" target="_blank" rel="noopener"><strong>ACC 2026</strong></a>, <a href="https://mipr2026.org/" target="_blank" rel="noopener"><strong>MIPR 2026</strong></a>, <a href="https://2026.asap-conf.org/" target="_blank" rel="noopener"><strong>ASAP 2026</strong></a></li>
+            <li>Congratulations, <strong>Dr. Shafayat Mowla Anik</strong>, on his successful defense</li>
+            <li><a href="CU_award_2026.jpg" target="_blank" rel="noopener"><strong>AI Recognition Award</strong></a> from CU System, &ldquo;AI for Scholarly &amp; Creative Work&rdquo;</li>
+            <li>Technical program committees: <a href="https://www.iccd-conf.com/home.html" target="_blank" rel="noopener">ICCD 2026</a>, <a href="https://www.ipccc.org/" target="_blank" rel="noopener">IPCCC 2026</a>, <a href="https://www.iaria.org/conferences2026/AISyS26.html" target="_blank" rel="noopener">AISyS 2026</a>, <a href="https://biomedicalimaging.org/2026/" target="_blank" rel="noopener">ISBI 2026</a></li>
+            <li><a href="T-award25.jpg" target="_blank" rel="noopener"><strong>Teaching Award</strong></a> from the College, &ldquo;2024-2025 Teacher of the Year&rdquo;</li>
+            <li>[<strong>New Class</strong>] <strong>ECE 4450/5450</strong> <strong>Advanced Computer Architecture</strong> [syllabus] (Spring 2026)</li>
+            <li><a href="https://www.iccd-conf.com/home.html" target="_blank" rel="noopener">ICCD 2025</a>, <a href="https://www.ipccc.org/" target="_blank" rel="noopener">IPCCC 2025</a>, <a href="https://saiconference.com/FTC" target="_blank" rel="noopener">FTC 2025</a> program committee member</li>
+            <li>An invitation paper (Generative AI) from IEEE Conference on Multimedia Information Processing and Retrieval (<a href="https://sites.google.com/view/mipr-2025/ieee-mipr" target="_blank" rel="noopener">MIPR</a>) 2025</li>
+            <li>A book published, <a href="https://www.amazon.com/Realizing-Complex-System-Design-Management/dp/1032036532" target="_blank" rel="noopener"><strong>Realizing Complex Integrated Systems</strong></a>, 1st Edition CRC Press &ndash; <strong>a book chapter</strong>, Part 3 System Analysis &ndash; Chapter 17 Performance Evaluation, 2025</li>
+            <li>ICCD 2024 &amp; IPCCC 2024 program committee member</li>
+            <li>Two papers accepted for CSCI 2024 (Adam Smith &amp; Judah Small, Caleb Hill)</li>
+            <li><a href="https://iscaconf.org/isca2023/" target="_blank" rel="noopener">ISCA 2023</a>, <a href="https://www.iccd-conf.com/2023/Home.html" target="_blank" rel="noopener">ICCD 2023</a>, <a href="https://www.ipccc.org/ipccc2023" target="_blank" rel="noopener">IPCCC 2023</a>, <a href="https://saiconference.com/Conferences/FTC2023" target="_blank" rel="noopener">FTC 2023</a> program committee member</li>
+            <li>IPCCC 2022 paper accepted, 2022</li>
+            <li><a href="https://www.iccd-conf.com/2022/Home.html" target="_blank" rel="noopener">ICCD 2022</a>. <a href="https://www.ipccc.org/ipccc2022/" target="_blank" rel="noopener">IPCCC 2022</a> program committee member, 2022</li>
+            <li>IEEE Journal paper, &ldquo;PMC-based Intelligent Malware Detection &hellip;&rdquo; accepted, Feb 2022</li>
+            <li>Two research posters (by Tristan and Kevyn) presented at <a href="https://research.uccs.edu/mlrd" target="_blank" rel="noopener">MLRD 2021</a>.</li>
+            <li>FTC 2021, CSCI 2021 papers accepted, 2021</li>
+            <li>Outstanding Teaching Award: Teacher of the Year, 2020-2021</li>
+            <li><a href="http://pact21.snu.ac.kr/" target="_blank" rel="noopener">PACT 2021</a> organization committee (tutorial chair), 2021</li>
+            <li><a href="https://iscaconf.org/isca2021/" target="_blank" rel="noopener">ISCA 2021</a>, <a href="https://oaciss.uoregon.edu/icpp21" target="_blank" rel="noopener">ICPP 2021</a>, <a href="https://2021.asapconference.org/" target="_blank" rel="noopener">ASAP2021</a>, <a href="https://www.ipccc.org/ipccc2021/" target="_blank" rel="noopener">IPCCC 2021</a>, <a href="https://www.iccd-conf.com/2021/Home.html" target="_blank" rel="noopener">ICCD 2021</a> program committee, 2021</li>
+            <li><a href="https://communique.uccs.edu/?p=127154" target="_blank" rel="noopener"><strong>NSF MRI grant award</strong>ed for high-performance computer cluster</a> (as Co-PI), Sep 2020</li>
+          </ul>
+        </div>
+      </div>
+
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <em style="color:#777">Last updated: November 2026</em>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const tabs = Array.from(document.querySelectorAll('.tab-menu [role="tab"]'));
+        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+        function activate(id, focus = false) {
+          const index = panels.findIndex(panel => panel.id === id);
+          if (index < 0) return false;
+          tabs.forEach((tab, i) => {
+            tab.setAttribute('aria-selected', String(i === index));
+            tab.tabIndex = i === index ? 0 : -1;
+            panels[i].hidden = i !== index;
+          });
+          if (focus) tabs[index].focus();
+          return true;
+        }
+        function select(tab, focus = false) {
+          const id = tab.getAttribute('aria-controls');
+          activate(id, focus);
+          history.replaceState(null, '', '#' + id);
+        }
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => select(tab));
+          tab.addEventListener('keydown', event => {
+            let next;
+            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = tabs.length - 1;
+            if (next === undefined) return;
+            event.preventDefault();
+            select(tabs[next], true);
+          });
+        });
+        activate(location.hash.slice(1)) || activate('lab');
+        window.addEventListener('hashchange', () => activate(location.hash.slice(1)));
+        document.querySelectorAll('.nav a').forEach(link => {
+          link.addEventListener('click', () => {
+            activate(link.getAttribute('href').slice(1));
+            document.getElementById('nav').classList.remove('open');
+            document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
